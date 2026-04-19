@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAILOR PIECE STORE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        /* Overlay que cobre tudo sem bugar */
+        #aviso-loja {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #050505;
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .card-pixel {
+            background: #0f0f10;
+            border: 1px solid #1f1f22;
+            border-radius: 12px;
+        }
+        /* Impede que o texto quebre ou amasse */
+        .flex-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="aviso-loja">
+        <div class="flex flex-col items-center justify-center min-h-screen text-center max-w-sm mx-auto">
+            <div class="bg-yellow-500/10 border border-yellow-500/30 p-6 rounded-2xl mb-6 w-full">
+                <span class="text-3xl">⚠️</span>
+                <h2 class="text-xl font-800 text-yellow-500 mt-2 uppercase">Aviso Importante</h2>
+                <p class="text-sm text-gray-400 mt-4 leading-relaxed">
+                    Este site é uma **vitrine offline**. Compras e reservas são feitas exclusivamente via Discord.
+                </p>
+            </div>
+
+            <div class="w-full bg-[#111] p-5 rounded-xl border border-white/5 mb-6">
+                <p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Dono / DM</p>
+                <p class="text-xl font-bold text-blue-400 uppercase tracking-tighter">hipem9988</p>
+            </div>
+
+            <div class="flex flex-col w-full gap-3">
+                <a href="https://discord.gg/NbHa74Np5" target="_blank" class="bg-[#5865F2] py-4 rounded-xl font-bold text-lg">ENTRAR NO DISCORD</a>
+                <button onclick="fecharAviso()" class="py-3 text-gray-500 font-bold text-xs uppercase tracking-widest">Fechar Vitrine</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="site-root">
+        <header class="p-5 border-b border-white/5 sticky top-0 bg-black/80 backdrop-blur-md z-50">
+            <div class="flex justify-between items-center">
+                <h1 class="text-lg font-800 tracking-tighter uppercase">Sailor <span class="text-blue-500">Piece</span></h1>
+                <span class="text-[10px] bg-green-500/20 text-green-500 px-2 py-1 rounded font-bold">ONLINE</span>
+            </div>
+        </header>
+
+        <main class="p-4 space-y-8 max-w-2xl mx-auto">
+            
+            <section>
+                <h3 class="text-sm font-800 text-gray-500 mb-4 uppercase tracking-widest">💎 Gamepasses</h3>
+                <div class="grid gap-3">
+                    <div class="card-pixel p-5 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-sm uppercase">2x Drop Rate</p>
+                            <p class="text-lg font-800 text-blue-400">R$ 22,00</p>
+                        </div>
+                        <button onclick="abrirAviso()" class="bg-blue-600 px-4 py-2 rounded-lg font-bold text-xs">RESERVAR</button>
+                    </div>
+                    <div class="card-pixel p-5 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-sm uppercase">2x Luck Boost</p>
+                            <p class="text-lg font-800 text-blue-400">R$ 18,00</p>
+                        </div>
+                        <button onclick="abrirAviso()" class="bg-blue-600 px-4 py-2 rounded-lg font-bold text-xs">RESERVAR</button>
+                    </div>
+                    <div class="card-pixel p-5 flex justify-between items-center border-green-500/30 bg-green-500/5">
+                        <div>
+                            <p class="font-bold text-sm uppercase text-green-400 tracking-tighter">Combo (Drop + Luck)</p>
+                            <p class="text-lg font-800 text-white">R$ 35,00</p>
+                        </div>
+                        <button onclick="abrirAviso()" class="bg-green-600 px-4 py-2 rounded-lg font-bold text-xs tracking-tighter uppercase">Aproveitar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="text-sm font-800 text-gray-500 mb-4 uppercase tracking-widest">💸 Consumíveis</h3>
+                <div class="bg-[#0f0f10] rounded-xl border border-white/5 divide-y divide-white/5">
+                    <div class="p-4 flex justify-between items-center" onclick="abrirAviso()">
+                        <span class="text-sm">10k Clan Reroll</span>
+                        <span class="font-bold text-blue-400 text-sm">R$ 3,00</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center" onclick="abrirAviso()">
+                        <span class="text-sm">20k Clan Reroll</span>
+                        <span class="font-bold text-blue-400 text-sm">R$ 5,00</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center" onclick="abrirAviso()">
+                        <span class="text-sm">200k Race Reroll</span>
+                        <span class="font-bold text-blue-400 text-sm">R$ 3,00</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center bg-blue-500/5" onclick="abrirAviso()">
+                        <span class="text-sm font-bold">Ascension 2–10</span>
+                        <span class="font-bold text-green-500 text-sm">R$ 7,50</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="text-sm font-800 text-gray-500 mb-4 uppercase tracking-widest">👕 Sets</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="card-pixel p-4 flex justify-between items-center" onclick="abrirAviso()">
+                        <span class="text-sm font-bold uppercase tracking-tighter">Set Ice Queen + F</span>
+                        <span class="text-blue-400 font-bold">R$ 3,00</span>
+                    </div>
+                    <div class="card-pixel p-4 flex justify-between items-center" onclick="abrirAviso()">
+                        <span class="text-sm font-bold uppercase tracking-tighter">Set Madara + F</span>
+                        <span class="text-blue-400 font-bold">R$ 2,50</span>
+                    </div>
+                </div>
+                <p class="text-[9px] text-gray-600 mt-4 uppercase text-center tracking-widest leading-relaxed">
+                    * Clan ou título não inclusos. Não vendemos o F separado.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="p-10 text-center border-t border-white/5 mt-10">
+            <p class="text-[10px] text-gray-700 uppercase font-bold tracking-[0.3em]">
+                SAILOR STORE - hipem9988
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const aviso = document.getElementById('aviso-loja');
+        const site = document.getElementById('site-root');
+
+        function abrirAviso() {
+            site.style.display = 'none';
+            aviso.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function fecharAviso() {
+            aviso.style.display = 'none';
+            site.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
